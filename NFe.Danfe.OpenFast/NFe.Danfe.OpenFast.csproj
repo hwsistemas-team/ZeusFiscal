@@ -2,7 +2,9 @@
 	<PropertyGroup>
 		<TargetFrameworks>net462;netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
 		<DefineConstants>openfastreport</DefineConstants>
-		
+		<TargetsForTfmSpecificBuildOutput>
+			$(TargetsForTfmSpecificBuildOutput);IncludeProjectReferencesInPackage
+		</TargetsForTfmSpecificBuildOutput>
 	</PropertyGroup>
 
 	<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
@@ -16,8 +18,20 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\NFe.Danfe.Base\NFe.Danfe.Base.csproj" />
+		<ProjectReference Include="..\NFe.Danfe.Base\NFe.Danfe.Base.csproj">
+			<PrivateAssets>all</PrivateAssets>
+		</ProjectReference>
 	</ItemGroup>
 
 	<Import Project="..\Shared.NFe.Danfe\Shared.NFe.Danfe.projitems" Label="Shared" />
+
+	<Target Name="IncludeProjectReferencesInPackage">
+		<ItemGroup>
+			<BuildOutputInPackage Include="$(TargetDir)DFe.Classes.dll" />
+			<BuildOutputInPackage Include="$(TargetDir)DFe.Utils.dll" />
+			<BuildOutputInPackage Include="$(TargetDir)NFe.Classes.dll" />
+			<BuildOutputInPackage Include="$(TargetDir)NFe.Danfe.Base.dll" />
+			<BuildOutputInPackage Include="$(TargetDir)NFe.Utils.dll" />
+		</ItemGroup>
+	</Target>
 </Project>
